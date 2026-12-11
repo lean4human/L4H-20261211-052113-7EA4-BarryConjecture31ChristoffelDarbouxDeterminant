@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-052113-7EA4-BarryConjecture31ChristoffelDarbouxDeterminant",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $n$, form the Christoffel–Darboux quotient\n$$Q_n(x,y)=\\frac{P_{n+1}(x;2,a,b)P_n(y;2,a,b)-P_n(x;2,a,b)P_{n+1}(y;2,a,b)}{x-y}.$$\nThis denotes polynomial division in the two variables. The numerator vanishes when $x=y$, so the quotient is a polynomial. Let $D_n(2,a,b)$ be the $(n+1)\\times(n+1)$ matrix with entry $[x^iy^j]Q_n(x,y)$ in row $i$ and column $j$, for $0\\le i,j\\le n$.\n\nBarry conjectures that for every $n\\ge 0$ and every $a,b\\in\\mathbb Z$,\n$$\\det D_n(2,a,b)=a^{\\binom{n+1}{2}}(a+b)^n(a+2b)^{\\binom n2}.$$",
+          "title": "Barry’s Conjecture 31 on the Christoffel–Darboux Determinant",
+          "value": "The conjecture gives an explicit product for the determinant of the coefficient matrix of a Christoffel–Darboux quotient formed from consecutive Riordan row polynomials. It covers every size and every integer parameter pair, including singular specializations."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n$，构造 Christoffel–Darboux 差商\n$$Q_n(x,y)=\\frac{P_{n+1}(x;2,a,b)P_n(y;2,a,b)-P_n(x;2,a,b)P_{n+1}(y;2,a,b)}{x-y}.$$\n这里取二元多项式的商。分子在 $x=y$ 时为零，因此商是多项式。令 $D_n(2,a,b)$ 为 $(n+1)\\times(n+1)$ 矩阵，第 $i$ 行第 $j$ 列的条目为 $[x^iy^j]Q_n(x,y)$，其中 $0\\le i,j\\le n$。\n\nBarry 猜想，对每个 $n\\ge 0$ 和任意 $a,b\\in\\mathbb Z$，都有\n$$\\det D_n(2,a,b)=a^{\\binom{n+1}{2}}(a+b)^n(a+2b)^{\\binom n2}.$$",
+          "title": "Barry 关于 Christoffel–Darboux 行列式的第三十一号猜想",
+          "value": "该猜想给出相邻 Riordan 行多项式所构成的 Christoffel–Darboux 差商系数矩阵的行列式乘积公式，覆盖所有尺寸和整数参数对，包括矩阵奇异的取值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Barry"
+        ],
+        "locator": "Conjecture Thirty-One in Section Six on printed page nineteen. The Riordan array and its column convention are defined on printed pages one and three.",
+        "path": "README.md",
+        "prior_credit": "Paul Barry introduced the generalized Pascal Riordan array and proposed this determinant identity as Conjecture Thirty-One.",
+        "revision": "ca244e59f743c6b3124ca94db369cce0580c9456",
+        "sha256": "4d1bbb732a3d008947b7c5135e0db220076e083e5dab94bb5c5b5386c568e4f2"
+      },
+      "state": "preparing",
+      "target_digest": "6f4474667142ce2b024c6b2979f4dd53190ac5e094c7efd098b35963d0229170"
+    }
+  }
 }

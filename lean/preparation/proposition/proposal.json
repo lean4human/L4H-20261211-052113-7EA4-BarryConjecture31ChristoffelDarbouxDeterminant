@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Barry conjectures that for every $n\\ge 0$ and every $a,b\\in\\mathbb Z$,",
+      "id": "parameters-and-size",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (a b : ℤ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a,b\\in\\mathbb Z$. Use a formal variable $t$ and the Riordan array $M^{(2)}(a,b)=(g(t),f(t))$, where\n$$g(t)=\\frac{1}{1-at},\\qquad f(t)=\\frac{t(1+bt)}{(1-at)^2}.$$\nThe columns are indexed starting at zero. For nonnegative integers $r,k$, the entry in row $r$ and column $k$ is\n$$T^{(2)}_{r,k}(a,b)=[t^r]\\,g(t)f(t)^k.$$",
+      "id": "riordan-series",
+      "lean_fragment": "    let g : PowerSeries ℤ :=\n      PowerSeries.invOfUnit (1 - PowerSeries.C a * PowerSeries.X) 1\n    let f : PowerSeries ℤ :=\n      PowerSeries.X * (1 + PowerSeries.C b * PowerSeries.X) * g ^ 2\n    let rowPolynomial (r : ℕ) : Polynomial ℤ :=\n      ∑ k ∈ Finset.range (r + 1),\n        Polynomial.C (PowerSeries.coeff r (g * f ^ k)) * Polynomial.X ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the row polynomial\n$$P_r(x;2,a,b)=\\sum_{k=0}^{r} T^{(2)}_{r,k}(a,b)x^k.$$",
+      "id": "row-polynomials",
+      "lean_fragment": "    let rowPolynomial (r : ℕ) : Polynomial ℤ :=\n      ∑ k ∈ Finset.range (r + 1),\n        Polynomial.C (PowerSeries.coeff r (g * f ^ k)) * Polynomial.X ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each nonnegative integer $n$, form the Christoffel–Darboux quotient\n$$Q_n(x,y)=\\frac{P_{n+1}(x;2,a,b)P_n(y;2,a,b)-P_n(x;2,a,b)P_{n+1}(y;2,a,b)}{x-y}.$$\nThis denotes polynomial division in the two variables. The numerator vanishes when $x=y$, so the quotient is a polynomial.",
+      "id": "quotient-numerator-and-divisor",
+      "lean_fragment": "    let numerator : Polynomial (Polynomial ℤ) :=\n      (rowPolynomial (n + 1)).map Polynomial.C * Polynomial.C (rowPolynomial n) -\n        (rowPolynomial n).map Polynomial.C * Polynomial.C (rowPolynomial (n + 1))\n    let matrix : Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ := fun i j =>\n      ∑ s ∈ Finset.range (min (n - i.val) j.val + 1),\n        (numerator.coeff (i.val + 1 + s)).coeff (j.val - s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $D_n(2,a,b)$ be the $(n+1)\\times(n+1)$ matrix with entry $[x^iy^j]Q_n(x,y)$ in row $i$ and column $j$, for $0\\le i,j\\le n$.",
+      "id": "quotient-matrix",
+      "lean_fragment": "    let matrix : Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ := fun i j =>\n      ∑ s ∈ Finset.range (min (n - i.val) j.val + 1),\n        (numerator.coeff (i.val + 1 + s)).coeff (j.val - s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\det D_n(2,a,b)=a^{\\binom{n+1}{2}}(a+b)^n(a+2b)^{\\binom n2}.$$",
+      "id": "determinant-product",
+      "lean_fragment": "    Matrix.det matrix =\n      a ^ (Nat.choose (n + 1) 2) * (a + b) ^ n * (a + 2 * b) ^ (Nat.choose n 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ca244e59f743c6b3124ca94db369cce0580c9456",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture gives a three-factor product for the determinant at every nonnegative size index and every pair of integer parameters. The bases are the first parameter, the sum of the parameters, and the first parameter plus twice the second. The first and third exponents count pairs from sets with one more element than the size index and with the size index as their cardinality, respectively. The middle exponent is the size index itself.",
+      "credit": "Paul Barry posed Conjecture Thirty-One in Section Six of his two thousand thirteen paper on generalized Pascal matrices defined by Riordan arrays. The quotient definition and the conjectured determinant are on printed page nineteen.",
+      "motivation": "Barry used a family of generalized Pascal matrices from Riordan arrays to form consecutive row polynomials. Their Christoffel–Darboux quotient produces a coefficient matrix whose determinant can be studied across sizes and parameter choices.",
+      "statement": "For each nonnegative integer $n$, form the Christoffel–Darboux quotient\n$$Q_n(x,y)=\\frac{P_{n+1}(x;2,a,b)P_n(y;2,a,b)-P_n(x;2,a,b)P_{n+1}(y;2,a,b)}{x-y}.$$\nThis denotes polynomial division in the two variables. The numerator vanishes when $x=y$, so the quotient is a polynomial. Let $D_n(2,a,b)$ be the $(n+1)\\times(n+1)$ matrix with entry $[x^iy^j]Q_n(x,y)$ in row $i$ and column $j$, for $0\\le i,j\\le n$.\n\nBarry conjectures that for every $n\\ge 0$ and every $a,b\\in\\mathbb Z$,\n$$\\det D_n(2,a,b)=a^{\\binom{n+1}{2}}(a+b)^n(a+2b)^{\\binom n2}.$$",
+      "title": "Barry’s Conjecture 31 on the Christoffel–Darboux Determinant"
+    },
+    "zh": {
+      "contribution": "这个猜想给出适用于每个非负尺寸指标和任意一对整数参数的三因子乘积。底数依次是第一个参数、两参数之和、以及第一个参数加上第二个参数的两倍。首尾指数分别计数从比尺寸指标多一个元素的集合和从大小等于尺寸指标的集合中选取两个元素的方法数。中间指数等于尺寸指标。",
+      "credit": "Paul Barry 在二〇一三年关于由 Riordan 阵列定义的广义帕斯卡矩阵的论文第六节提出第三十一号猜想。差商定义和行列式猜想见印刷页第十九页。",
+      "motivation": "Paul Barry 从一族由 Riordan 阵列定义的广义帕斯卡矩阵取得相邻行多项式，并以它们的 Christoffel–Darboux 差商定义系数矩阵，从而研究行列式随尺寸和整数参数的变化。",
+      "statement": "对每个非负整数 $n$，构造 Christoffel–Darboux 差商\n$$Q_n(x,y)=\\frac{P_{n+1}(x;2,a,b)P_n(y;2,a,b)-P_n(x;2,a,b)P_{n+1}(y;2,a,b)}{x-y}.$$\n这里取二元多项式的商。分子在 $x=y$ 时为零，因此商是多项式。令 $D_n(2,a,b)$ 为 $(n+1)\\times(n+1)$ 矩阵，第 $i$ 行第 $j$ 列的条目为 $[x^iy^j]Q_n(x,y)$，其中 $0\\le i,j\\le n$。\n\nBarry 猜想，对每个 $n\\ge 0$ 和任意 $a,b\\in\\mathbb Z$，都有\n$$\\det D_n(2,a,b)=a^{\\binom{n+1}{2}}(a+b)^n(a+2b)^{\\binom n2}.$$",
+      "title": "Barry 关于 Christoffel–Darboux 行列式的第三十一号猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-052113-7EA4-BarryConjecture31ChristoffelDarbouxDeterminant",
+  "review_scope": {
+    "boundary_cases": "The natural size index includes zero and the resulting one-by-one matrix has its unique entry equal to one. Integer parameters may vanish or cancel, and polynomial division defines the quotient on the diagonal.",
+    "correspondence": {
+      "conclusion": "The finite matrix determinant equals the product in Barry’s conjecture, with the two pair-count exponents and the intervening size exponent in source order.",
+      "correspondence": "Multiplying the quotient by the difference of the variables shows that each quotient coefficient equals the shifted numerator coefficient plus a quotient coefficient with first-variable degree increased by one and second-variable degree decreased by one. The first-variable degree bound and the lower bound on the second-variable degree terminate the sum at the Lean range.",
+      "definitions": "The two formal series determine the Riordan entries and row polynomials. The quotient coefficient matrix in the manuscript is represented in Lean by the shifted finite sum of numerator coefficients.",
+      "hypotheses": "The Riordan family exponent is fixed at two. The size index ranges over the natural numbers and both parameters range over all integers, including singular parameter choices.",
+      "reviewer": "site-review-85X1Ewqkcklc9mDxRr2rDpIzTS7xc_-Nx_o_MNPDSQw",
+      "scope": "The frozen proposition covers all of Paul Barry’s separate Conjecture Thirty-One. The finite-sum kernel and its claimed Gram identity are stated separately as Conjecture Thirty-Two.",
+      "source_statement": "Section Six of Paul Barry’s paper defines the quotient matrix and states Conjecture Thirty-One on printed page nineteen. The defining Riordan pair and its index convention are on pages one and three."
+    },
+    "dependencies": "The target imports Mathlib and uses formal power series, integer polynomials, finite sums and a finite matrix determinant.",
+    "domains": "All series and polynomial coefficients are integers. The size index, row index and column index are natural numbers, with each finite matrix index ranging from zero through the size index.",
+    "nonvacuity": "The assertion is universal and unconditional. The inverse exists because the constant coefficient is one, and the alternating polynomial numerator admits the unique quotient by the monic difference of variables.",
+    "preparer": "site-publication-ca244e59f743c6b3124ca94db369cce0580c9456",
+    "reviewer": "site-review-85X1Ewqkcklc9mDxRr2rDpIzTS7xc_-Nx_o_MNPDSQw",
+    "source_sha256": "4d1bbb732a3d008947b7c5135e0db220076e083e5dab94bb5c5b5386c568e4f2",
+    "target_digest": "6f4474667142ce2b024c6b2979f4dd53190ac5e094c7efd098b35963d0229170"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Barry"
+    ],
+    "locator": "Conjecture Thirty-One in Section Six on printed page nineteen. The Riordan array and its column convention are defined on printed pages one and three.",
+    "path": "README.md",
+    "prior_credit": "Paul Barry introduced the generalized Pascal Riordan array and proposed this determinant identity as Conjecture Thirty-One.",
+    "revision": "ca244e59f743c6b3124ca94db369cce0580c9456",
+    "sha256": "4d1bbb732a3d008947b7c5135e0db220076e083e5dab94bb5c5b5386c568e4f2"
+  },
+  "source_digest": "4d1bbb732a3d008947b7c5135e0db220076e083e5dab94bb5c5b5386c568e4f2",
+  "sources": {
+    "README.md": {
+      "sha256": "4d1bbb732a3d008947b7c5135e0db220076e083e5dab94bb5c5b5386c568e4f2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (a b : ℤ),\n    let g : PowerSeries ℤ :=\n      PowerSeries.invOfUnit (1 - PowerSeries.C a * PowerSeries.X) 1\n    let f : PowerSeries ℤ :=\n      PowerSeries.X * (1 + PowerSeries.C b * PowerSeries.X) * g ^ 2\n    let rowPolynomial (r : ℕ) : Polynomial ℤ :=\n      ∑ k ∈ Finset.range (r + 1),\n        Polynomial.C (PowerSeries.coeff r (g * f ^ k)) * Polynomial.X ^ k\n    let numerator : Polynomial (Polynomial ℤ) :=\n      (rowPolynomial (n + 1)).map Polynomial.C * Polynomial.C (rowPolynomial n) -\n        (rowPolynomial n).map Polynomial.C * Polynomial.C (rowPolynomial (n + 1))\n    let matrix : Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ := fun i j =>\n      ∑ s ∈ Finset.range (min (n - i.val) j.val + 1),\n        (numerator.coeff (i.val + 1 + s)).coeff (j.val - s)\n    Matrix.det matrix =\n      a ^ (Nat.choose (n + 1) 2) * (a + b) ^ n * (a + 2 * b) ^ (Nat.choose n 2)\n",
+    "state": "preparing",
+    "target_digest": "6f4474667142ce2b024c6b2979f4dd53190ac5e094c7efd098b35963d0229170"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "该猜想给出相邻 Riordan 行多项式所构成的 Christoffel–Darboux 差商系数矩阵的行列式乘积公式，覆盖所有尺寸和整数参数对，包括矩阵奇异的取值。"
         }
       },
+      "review": {
+        "boundary_cases": "The natural size index includes zero and the resulting one-by-one matrix has its unique entry equal to one. Integer parameters may vanish or cancel, and polynomial division defines the quotient on the diagonal.",
+        "correspondence": {
+          "conclusion": "The finite matrix determinant equals the product in Barry’s conjecture, with the two pair-count exponents and the intervening size exponent in source order.",
+          "correspondence": "Multiplying the quotient by the difference of the variables shows that each quotient coefficient equals the shifted numerator coefficient plus a quotient coefficient with first-variable degree increased by one and second-variable degree decreased by one. The first-variable degree bound and the lower bound on the second-variable degree terminate the sum at the Lean range.",
+          "definitions": "The two formal series determine the Riordan entries and row polynomials. The quotient coefficient matrix in the manuscript is represented in Lean by the shifted finite sum of numerator coefficients.",
+          "hypotheses": "The Riordan family exponent is fixed at two. The size index ranges over the natural numbers and both parameters range over all integers, including singular parameter choices.",
+          "reviewer": "site-review-85X1Ewqkcklc9mDxRr2rDpIzTS7xc_-Nx_o_MNPDSQw",
+          "scope": "The frozen proposition covers all of Paul Barry’s separate Conjecture Thirty-One. The finite-sum kernel and its claimed Gram identity are stated separately as Conjecture Thirty-Two.",
+          "source_statement": "Section Six of Paul Barry’s paper defines the quotient matrix and states Conjecture Thirty-One on printed page nineteen. The defining Riordan pair and its index convention are on pages one and three."
+        },
+        "dependencies": "The target imports Mathlib and uses formal power series, integer polynomials, finite sums and a finite matrix determinant.",
+        "domains": "All series and polynomial coefficients are integers. The size index, row index and column index are natural numbers, with each finite matrix index ranging from zero through the size index.",
+        "evidence": {
+          "audit_sha256": "1336e1be50739173c4b0f91cb793d95c7336d2a97651beebf4440d717b5a110c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5cd886b549c13ee6cedf99b78d5cb97913cad28f16ae98c99a9ee5479c4dcb19"
+        },
+        "nonvacuity": "The assertion is universal and unconditional. The inverse exists because the constant coefficient is one, and the alternating polynomial numerator admits the unique quotient by the monic difference of variables.",
+        "preparer": "site-publication-ca244e59f743c6b3124ca94db369cce0580c9456",
+        "reviewer": "site-review-85X1Ewqkcklc9mDxRr2rDpIzTS7xc_-Nx_o_MNPDSQw",
+        "source_sha256": "4d1bbb732a3d008947b7c5135e0db220076e083e5dab94bb5c5b5386c568e4f2",
+        "target_digest": "6f4474667142ce2b024c6b2979f4dd53190ac5e094c7efd098b35963d0229170"
+      },
       "source": {
         "authors": [
           "Paul Barry"
@@ -34,7 +58,7 @@
         "revision": "ca244e59f743c6b3124ca94db369cce0580c9456",
         "sha256": "4d1bbb732a3d008947b7c5135e0db220076e083e5dab94bb5c5b5386c568e4f2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6f4474667142ce2b024c6b2979f4dd53190ac5e094c7efd098b35963d0229170"
     }
   }

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The natural binder includes zero. The integer binders include zero, positive integers and negative integers.",
+      "clause": "parameters-and-size",
+      "conclusion": "The universal sentence applies the determinant equality to every permitted size and parameter choice.",
+      "definitions": "The natural number is the size index, and its successor is the row and column count of the matrix.",
+      "dependencies": "The binders use the natural and integer types available through Mathlib.",
+      "hypotheses": "The paper introduces integer Riordan matrices and gives signed examples. Both integer parameters of the pair specialized to exponent two are unrestricted.",
+      "nonvacuity": "The size index zero and parameters zero supply an instance of the unconditional equality.",
+      "quantifiers": "The universal binders cover every natural size index and every ordered pair of integers.",
+      "scope_and_credit": "The phrase For each n on page nineteen and the integer-series convention on page three give the scope of Paul Barry’s Conjecture Thirty-One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The column-zero series is the first series. The row-zero and column-zero entry is one.",
+      "clause": "riordan-series",
+      "conclusion": "The coefficient of row degree in the first series times the second series raised to the column index gives the Riordan entry.",
+      "definitions": "The first series is the formal inverse of one minus the first parameter times the variable. The second multiplies the variable and the linear factor in the second parameter by the square of that inverse.",
+      "dependencies": "Mathlib supplies formal power series, inversion using the unit constant coefficient one, and coefficient extraction.",
+      "hypotheses": "The inverted series has constant coefficient one and the second series has linear coefficient one for every parameter pair.",
+      "nonvacuity": "Every parameter pair gives well-defined integer power series and determines the coefficient in every natural row and column.",
+      "quantifiers": "The same integer parameters define both series, and each coefficient is indexed by a natural row and a natural column.",
+      "scope_and_credit": "The pair comes from page one and the zero-based column rule from page three of Paul Barry’s paper. Conjecture Thirty-One fixes the denominator exponent at two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The row-zero sum has the sole constant term one. The next row has constant term the first parameter and linear term one.",
+      "clause": "row-polynomials",
+      "conclusion": "The resulting integer polynomial has the Riordan entries of the chosen row as its coefficients, in column order.",
+      "definitions": "The coefficient for each natural column through the row index is embedded as a constant polynomial and multiplied by the corresponding power of the polynomial variable.",
+      "dependencies": "Mathlib finite ranges encode the inclusive bound, and the polynomial ring preserves integer coefficients.",
+      "hypotheses": "The Riordan series for a column begins in that column’s degree. The finite sum uses the inclusive bounds from the source.",
+      "nonvacuity": "The inclusive range contains the index zero for every row and the diagonal column whose coefficient is one.",
+      "quantifiers": "The row polynomial is defined for every natural row index. Both consecutive rows used in the quotient exist at every size.",
+      "scope_and_credit": "Paul Barry defines the row polynomials on page nineteen before introducing both matrix constructions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formal quotient is defined on the diagonal. At size zero the numerator is the difference of the two variables.",
+      "clause": "quotient-numerator-and-divisor",
+      "conclusion": "The subtraction order agrees with Barry’s numerator. The coefficient sum computes the quotient for the divisor first variable minus second variable.",
+      "definitions": "The outer variable is the first variable and the inner one is the second. The first product places the higher row in the outer variable, and the second product reverses the row order.",
+      "dependencies": "Mathlib nested polynomials implement the two variables. Coefficient embedding and multiplication give the two products in source order.",
+      "hypotheses": "Substituting the second variable for the first makes the two products equal. The monic difference of variables therefore divides the numerator over the integer polynomial ring.",
+      "nonvacuity": "The numerator and its unique polynomial quotient are defined for every integer parameter pair.",
+      "quantifiers": "The alternating numerator is formed at each natural size from its row polynomial and the immediately following row polynomial.",
+      "scope_and_credit": "The quotient and its numerator are from the lead-in to Paul Barry’s Conjecture Thirty-One on printed page nineteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum has one term on the last row or in the first column. The shift never exceeds the column index, so the natural subtraction is exact.",
+      "clause": "quotient-matrix",
+      "conclusion": "Each entry is the quotient coefficient with first-variable degree equal to the row index and second-variable degree equal to the column index.",
+      "definitions": "The outer coefficient gives the first-variable degree and the inner coefficient gives the second-variable degree. Multiplication of the quotient by the divisor yields the recurrence for shifted numerator coefficients.",
+      "dependencies": "Mathlib finite indices and polynomial coefficients implement the bounds and the two successive coefficient extractions.",
+      "hypotheses": "The first-variable degree of the quotient is at most the size index. The smaller of the remaining first-variable degree and the column index bounds the shifts.",
+      "nonvacuity": "The matrix includes a zero-indexed row and column for every size. Every entry sum contains its initial shift.",
+      "quantifiers": "Both matrix indices range from zero through the natural size index, and each entry is defined for every integer parameter pair.",
+      "scope_and_credit": "Page nineteen identifies this square coefficient matrix as the Christoffel–Darboux construction in Paul Barry’s Conjecture Thirty-One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size zero all exponents vanish and the quotient matrix is the one-by-one identity. At size one only the first two factors have positive exponents.",
+      "clause": "determinant-product",
+      "conclusion": "The determinant itself equals the product of the first parameter, the sum of the parameters, and the first parameter plus twice the second, each with its specified exponent.",
+      "definitions": "The target takes the determinant of the quotient coefficient matrix. The exponents count pairs from the successor of the size index, then give the size index itself, then count pairs from the size index.",
+      "dependencies": "Mathlib supplies the finite integer matrix determinant, natural powers and natural binomial coefficients.",
+      "hypotheses": "The product is defined using integer bases and natural exponents. Vanishing factors are allowed.",
+      "nonvacuity": "Even at parameter values that make a factor vanish, the determinant and product remain defined and the target compares them directly.",
+      "quantifiers": "The determinant equality uses the universal natural size and integer parameter binders of the preceding definitions.",
+      "scope_and_credit": "This is the positive equality in Paul Barry’s Conjecture Thirty-One on page nineteen. His ensuing Conjecture Thirty-Two concerns the finite sum of row-polynomial products.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5cd886b549c13ee6cedf99b78d5cb97913cad28f16ae98c99a9ee5479c4dcb19",
+  "repository": "lean4human/L4H-20261211-052113-7EA4-BarryConjecture31ChristoffelDarbouxDeterminant",
+  "reviewer_operation": "site-review-85X1Ewqkcklc9mDxRr2rDpIzTS7xc_-Nx_o_MNPDSQw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared Paul Barry’s Riordan pair on page one, the integer coefficient and zero-based column convention on pages two and three, and the complete definition and determinant equality of Conjecture Thirty-One on page nineteen. The clauses cover the integer and natural quantifiers, both series, each row polynomial, the signed alternating quotient, the finite matrix coefficient extraction, and the three factors and their exponents. The separate finite-sum problem and its Gram identity are stated as Conjecture Thirty-Two on page twenty.",
+  "source_digest": "4d1bbb732a3d008947b7c5135e0db220076e083e5dab94bb5c5b5386c568e4f2",
+  "target_id": "proposition"
+}
